@@ -31,7 +31,6 @@ pipeline {
     post {
         failure {
             echo 'La construction a échoué !'
-            // La configuration email sera ajoutée ensuite.
         }
         success {
             echo 'Construction réussie !'
