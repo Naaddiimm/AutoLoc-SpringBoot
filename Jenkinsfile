@@ -5,6 +5,9 @@ pipeline {
         jdk 'JAVA_HOME'
         maven 'M2_HOME'
     }
+    environment {
+            SPRING_DATASOURCE_URL = 'jdbc:mysql://10.0.2.2:3306/autoloc_db'
+        }
     stages {
         stage('Checkout') {
             steps {
