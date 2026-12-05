@@ -28,9 +28,12 @@
     </scm>
     <properties>
         <java.version>17</java.version>
+        <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
+        <sonar.token>sqp_8a02995377776e0886bc2840e59929350b806006f</sonar.token>
+        <sonar.projectKey>devops-springboot</sonar.projectKey>
+        <sonar.projectName>DevOps-SpringBoot</sonar.projectName>
     </properties>
     <dependencies>
-
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
