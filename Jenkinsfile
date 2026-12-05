@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
     tools {
@@ -6,8 +5,10 @@ pipeline {
         maven 'M2_HOME'
     }
     environment {
-            SPRING_DATASOURCE_URL = 'jdbc:mysql://10.0.2.2:3306/autoloc_db'
-        }
+        SPRING_DATASOURCE_URL = 'jdbc:mysql://10.0.2.2:3306/autoloc_db'
+        DOCKER_IMAGE          = 'nadimkhchini/autoloc-backend'
+        DOCKER_TAG            = "${BUILD_NUMBER}"
+    }
     stages {
         stage('Checkout') {
             steps {
@@ -30,8 +31,25 @@ pipeline {
                 sh 'mvn package'
             }
         }
+        stage('Build Docker Image') {
+            steps {
+                sh "docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} -t ${DOCKER_IMAGE}:latest ."
+            }
+        }
+        stage('Push Docker Image') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+                    sh "docker push ${DOCKER_IMAGE}:${DOCKER_TAG}"
+                    sh "docker push ${DOCKER_IMAGE}:latest"
+                }
+            }
+        }
     }
     post {
+        always {
+            sh 'docker logout'
+        }
         failure {
             echo 'La construction a échoué !'
         }
