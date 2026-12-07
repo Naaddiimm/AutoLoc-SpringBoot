@@ -27,12 +27,12 @@ pipeline {
             }
         }
         stage('SonarQube Analysis') {
-                    steps {
-                        withSonarQubeEnv('SonarQube-Server') {
-                            sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
-                        }
-                    }
+            steps {
+                withSonarQubeEnv('SonarQube-Server') {
+                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=sqp_8a02995377776e0886bc2840e59929350b806006f -Dsonar.scanner.skipJreProvisioning=true'
                 }
+            }
+        }
                 stage('Quality Gate') {
                     steps {
                         timeout(time: 5, unit: 'MINUTES') {

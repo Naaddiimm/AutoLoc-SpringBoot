@@ -35,7 +35,7 @@ public class Vehicule {
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_agence")
-    @JsonIgnoreProperties({"vehicules", "employes"})
+    @JsonIgnoreProperties({"vehicules", "employes", "hibernateLazyInitializer", "handler"})
     Agence agence;
 
     @ToString.Exclude

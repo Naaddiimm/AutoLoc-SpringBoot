@@ -1,5 +1,6 @@
 package tn.esprit.khchini_nadim_4iet3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -23,5 +24,6 @@ public class Maintenance {
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_vehicule")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     Vehicule vehicule;
 }
