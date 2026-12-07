@@ -29,7 +29,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Server') {
-                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=sqp_8a02995377776e0886bc2840e59929350b806006f -Dsonar.scanner.skipJreProvisioning=true'
+                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=sqp_a71aba9bd034822001e94fae8d0d900a020f4f8c -Dsonar.scanner.skipJreProvisioning=true'
                 }
             }
         }
